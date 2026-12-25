@@ -14,9 +14,11 @@ from .const import (
     CONF_BRIEFING_CHARS,
     CONF_NEWS_COUNT,
     CONF_PRESS_ID,
+    CONF_PRESS_KIND,
     DEFAULT_ARTICLE_BODY_CHARS,
     DEFAULT_BRIEFING_CHARS,
     DEFAULT_NEWS_COUNT,
+    PRESS_KIND_MAJOR,
 )
 
 
@@ -34,7 +36,7 @@ async def async_unload_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
 
 async def async_migrate_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
     """Migrate old entries and add article and briefing length defaults."""
-    if entry.version < 5:
+    if entry.version < 6:
         data = dict(entry.data)
         if entry.version == 1:
             data.setdefault(CONF_PRESS_ID, "001")
@@ -42,9 +44,11 @@ async def async_migrate_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
         data.setdefault(CONF_ARTICLE_BODY_CHARS, DEFAULT_ARTICLE_BODY_CHARS)
         data.setdefault(CONF_BRIEFING_CHARS, DEFAULT_BRIEFING_CHARS)
         data.setdefault(CONF_NEWS_COUNT, DEFAULT_NEWS_COUNT)
+        # Entries created before the flash option are major-news entries.
+        data.setdefault(CONF_PRESS_KIND, PRESS_KIND_MAJOR)
         update: dict[str, object] = {
             "data": data,
-            "version": 5,
+            "version": 6,
         }
         if entry.version == 1:
             update["title"] = data["press_name"]

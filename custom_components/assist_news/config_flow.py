@@ -19,24 +19,52 @@ from .const import (
     CONF_BRIEFING_CHARS,
     CONF_NEWS_COUNT,
     CONF_PRESS_ID,
+    CONF_PRESS_KIND,
     DEFAULT_ARTICLE_BODY_CHARS,
     DEFAULT_BRIEFING_CHARS,
     DEFAULT_NEWS_COUNT,
     DOMAIN,
     NEWS_URL,
+    PRESS_KIND_FLASH,
+    PRESS_KIND_MAJOR,
 )
 
 
 class AssistNewsConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
     """Add multiple Naver news publishers, identified by their press IDs."""
 
-    VERSION = 5
+    VERSION = 6
 
     async def async_step_user(self, user_input: dict[str, str | int] | None = None):
         """Add a Naver news publisher by its press ID."""
         errors: dict[str, str] = {}
         if user_input is not None:
-            press_id = user_input[CONF_PRESS_ID].strip()
+            press_id = (user_input.get(CONF_PRESS_ID) or "").strip()
+            if not press_id:
+                # Empty press ID means the Yonhap flash-only entry.
+                # The flash URL is fixed to 001, so no page fetch is needed.
+                await self.async_set_unique_id("001_flash")
+                self._abort_if_unique_id_configured()
+                return self.async_create_entry(
+                    title="연합뉴스 속보",
+                    data={
+                        CONF_PRESS_ID: "001",
+                        "press_name": "연합뉴스",
+                        CONF_PRESS_KIND: PRESS_KIND_FLASH,
+                        CONF_ARTICLE_BODY_CHARS: user_input.get(
+                            CONF_ARTICLE_BODY_CHARS,
+                            DEFAULT_ARTICLE_BODY_CHARS,
+                        ),
+                        CONF_BRIEFING_CHARS: user_input.get(
+                            CONF_BRIEFING_CHARS,
+                            DEFAULT_BRIEFING_CHARS,
+                        ),
+                        CONF_NEWS_COUNT: user_input.get(
+                            CONF_NEWS_COUNT,
+                            DEFAULT_NEWS_COUNT,
+                        ),
+                    },
+                )
             if not re.fullmatch(r"\d{1,6}", press_id):
                 errors[CONF_PRESS_ID] = "invalid_press_id"
             else:
@@ -64,6 +92,7 @@ class AssistNewsConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
                             data={
                                 CONF_PRESS_ID: press_id,
                                 "press_name": press_name,
+                                CONF_PRESS_KIND: PRESS_KIND_MAJOR,
                                 CONF_ARTICLE_BODY_CHARS: user_input.get(
                                     CONF_ARTICLE_BODY_CHARS,
                                     DEFAULT_ARTICLE_BODY_CHARS,
@@ -83,7 +112,7 @@ class AssistNewsConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
             step_id="user",
             data_schema=vol.Schema(
                 {
-                    vol.Required(CONF_PRESS_ID): str,
+                    vol.Optional(CONF_PRESS_ID, default=""): str,
                     vol.Optional(
                         CONF_ARTICLE_BODY_CHARS,
                         default=DEFAULT_ARTICLE_BODY_CHARS,
