@@ -2,7 +2,7 @@
 
 
 [![HACS Custom](https://img.shields.io/badge/HACS-Custom-41BDF5.svg?style=for-the-badge)](https://github.com/hacs/integration)
-![버전 1.0.0](https://img.shields.io/badge/version-v1.0.0-blue.svg?style=for-the-badge)
+![버전 1.0.1](https://img.shields.io/badge/version-v1.0.1-blue.svg?style=for-the-badge)
 [![Ko-fi](https://img.shields.io/badge/Ko--fi-Support%20Me-F16061?style=for-the-badge&logo=ko-fi)](https://ko-fi.com/plplaaa2)
 
 Assist News는 네이버 언론사별 주요 뉴스를 Home Assistant Assist에서 들을 수 있게 해주는 HACS 사용자 정의 통합입니다.
@@ -16,6 +16,7 @@ Assist News는 네이버 언론사별 주요 뉴스를 Home Assistant Assist에�
 - 브리핑은 육하원칙에 따라 누가, 언제, 어디서, 무엇을, 어떻게, 왜에 해당하는 사실을 전합니다. 본문에 없는 항목은 생략합니다.
 - 기본적으로 가져온 모든 기사를 순서대로 브리핑합니다. 사용자가 더 적은 개수나 특정 기사 선별을 요청하면 해당 요청을 따릅니다.
 - 말투를 지정하면 해당 요청을 따르며, 기사 링크는 요청할 때만 제공합니다.
+- 언론사 ID를 비워 통합을 추가하면 연합뉴스 속보 전용 항목이 생깁니다. 속보 항목은 최신 속보만 가져오며, 언론사 ID를 입력한 항목은 기존처럼 주요 뉴스와 키워드 검색을 제공합니다.
 - 등록하고 도구 제공자로 활성화한 언론사에서 키워드 뉴스를 검색할 수 있습니다. 검색 결과는 최대 3개의 번호·제목·언론사·발행 시각으로 안내하며, 사용자가 번호를 고르면 해당 기사 본문을 약 500자로 요약합니다. 검색 목록은 30분 동안 유지되고 Home Assistant 재시작 시 초기화됩니다.
 
 ## 설치
@@ -45,7 +46,7 @@ HACS 사용자 지정 저장소에 위 포크를 **통합** 유형으로 등록�
 
 ### 통합 추가
 
-1. **설정 → 기기 및 서비스 → 통합 추가 → Assist News**에서 네이버 언론사 ID를 입력합니다. 예를 들어 [연합뉴스](https://media.naver.com/press/001)의 ID는 `001`입니다.
+1. **설정 → 기기 및 서비스 → 통합 추가 → Assist News**에서 네이버 언론사 ID를 입력합니다. 예를 들어 [연합뉴스](https://media.naver.com/press/001)의 ID는 `001`입니다. 언론사 ID를 비워 두면 연합뉴스 속보 전용 항목이 추가됩니다.
 2. 사용할 언론사마다 통합 항목을 추가합니다.
 3. Assist에서 사용하는 LLM 대화 에이전트의 도구 제공자 또는 Home Assistant API 설정에서 **〈언론사 이름〉 뉴스**를 활성화합니다. 메뉴 이름은 대화 에이전트에 따라 다를 수 있습니다.
 
@@ -58,6 +59,7 @@ HACS 사용자 지정 저장소에 위 포크를 **통합** 유형으로 등록�
 ## 음성 요청 예시
 
 - “연합뉴스 주요 뉴스 세 개를 알려줘.”
+- “연합뉴스 속보 알려줘.”
 - “오늘 주요 뉴스를 아나운서처럼 읽어줘.”
 - “첫 번째 기사 링크를 알려줘.”
 - “연합뉴스에서 반도체 관련 뉴스 찾아줘.” → 목록 안내 후 “2번 기사 요약해 줘.”
