@@ -2,7 +2,7 @@
 
 
 [![HACS Custom](https://img.shields.io/badge/HACS-Custom-41BDF5.svg?style=for-the-badge)](https://github.com/hacs/integration)
-![버전 1.1.0](https://img.shields.io/badge/version-v1.1.0-blue.svg?style=for-the-badge)
+![버전 1.0.1](https://img.shields.io/badge/version-v1.0.1-blue.svg?style=for-the-badge)
 [![Ko-fi](https://img.shields.io/badge/Ko--fi-Support%20Me-F16061?style=for-the-badge&logo=ko-fi)](https://ko-fi.com/plplaaa2)
 
 Assist News는 네이버 언론사별 주요 뉴스를 Home Assistant Assist에서 들을 수 있게 해주는 HACS 사용자 정의 통합입니다.
